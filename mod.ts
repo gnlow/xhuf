@@ -1,5 +1,7 @@
 const M = 2**53-1
 
+const MAGIC = 0xF2A0C26EEFFECn
+
 export const int =
 (x: number) =>
     BigInt(Math.floor(x*M))
@@ -28,14 +30,14 @@ export const reverse =
 export const sym =
 (xy: bigint) =>
     ib(
-        (bi(xy)+"").slice(0, 27)
-        +(bi(xy)+"").slice(0, 26)
+        (bi(xy)+"").padStart(53, "0").slice(0, 27)
+        +(bi(xy)+"").padStart(53, "0").slice(0, 26)
             .split("").reverse().join("")
     )
     
 export const xhuf =
 (key: number) =>
 (seed: number) =>
-    tni(sym(int(key)) ^ reverse(int(seed)))
+    tni(sym(int(key) ^ MAGIC) ^ reverse(int(seed)))
     
 export const fuhx = xhuf
