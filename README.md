@@ -1,0 +1,2 @@
+# xhuf
+simple involution hash
